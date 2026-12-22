@@ -1,5 +1,5 @@
 # Scorpious187's Chat Edit
-A module for editing and styling chat messages. It is a lightweight chat editor, with no module dependencies and no external libraries. It is *not* a 'chat enhancement' module (though it might be mistaken for one). Its intent is to bring the Foundry chat message experience to the bare minimum of acceptability for text roleplay.
+A module for editing and styling chat messages. It is a lightweight chat editor with no external libraries; its only dependency is [Scorpious187's Module Library](https://github.com/nscarpinatodev/scorpious187s-lib), which Foundry installs with it. It is *not* a 'chat enhancement' module (though it might be mistaken for one). Its intent is to bring the Foundry chat message experience to the bare minimum of acceptability for text roleplay.
 
 ## Features
 <p style="text-align: center"><img src="https://i.imgur.com/p2E8Jtg.png" style="border: none" alt="An image showing message editing in Foundry and markdown support"></p>
@@ -12,6 +12,9 @@ If <a href= "https://foundryvtt.com/packages/polyglot">Polyglot</a> is enabled, 
 - Allow Editing (on by default). *World setting*.
 - Show Edited Messages: show message, show icon, do not show (shows icon by default). *World setting*. - The show message option has a visual bug where as the timestamp changes, the game adds or removes a whitespace. I recommend using the icon.
 - Markdown Styling (on by default). *Client setting*.
+
+## Update Notices
+GMs are told in Foundry when a new version of this module is released. The notice comes from Scorpious187's Module Library, and can be skipped for one version or turned off for this module in the settings.
 
 ## Foundry Compatibility
 Supports Foundry v13 and v14 (minimum v13, verified on v14). If you want a version that supports v11 or v12 of Foundry, please download from the original mod here: https://github.com/etiquettestartshere/chatedit. Note it will not have Polyglot support.

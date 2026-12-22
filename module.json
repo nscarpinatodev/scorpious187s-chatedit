@@ -1,7 +1,7 @@
 {
   "id": "scorpious187s-chatedit",
   "title": "Scorpious187's Chat Edit",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "esmodules": [
     "scripts/setup.mjs"
   ],

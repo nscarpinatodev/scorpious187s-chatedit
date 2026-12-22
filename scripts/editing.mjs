@@ -318,47 +318,56 @@ export class Editing {
   }
 
   /**
+   * Build a context menu entry that works on every supported Foundry version.
+   * v14 renamed name/condition/callback to label/visible/onClick and removes the
+   * old names in v16; v13 only knows the old ones. Drop them with v13 support.
+   * @param {object} entry
+   * @param {string} entry.label       Localization key of the entry.
+   * @param {string} entry.icon        The icon, as HTML (v13 takes no class names).
+   * @param {function(string): boolean} entry.visible  Receives the message id.
+   * @param {function(string): void} entry.onClick     Receives the message id.
+   * @returns {object}
+   */
+  static _menuEntry({ label, icon, visible, onClick }) {
+    const isVisible = (li) => !!visible(li.dataset.messageId);
+    return {
+      label,
+      name: label,
+      icon,
+      visible: isVisible,
+      condition: isVisible,
+      onClick: (event, li) => onClick(li.dataset.messageId),
+      callback: (li) => onClick(li.dataset.messageId),
+      group: MODULE
+    };
+  }
+
+  /**
    * Populate the right click items for editing chat messages.
    * @param {HTMLElement} html HTML contents.
    * @param {Array} menuItems    The context menu items.
    */
   static _contextMenu(html, menuItems) {
     menuItems.push(
-      {
-        name: "CHATEDIT.EDITS.IC",
+      Editing._menuEntry({
+        label: "CHATEDIT.EDITS.IC",
         icon: '<i class="fa-solid fa-masks-theater"></i>',
-
-        condition: (li) => {
-          return Editing._isOOC(li.dataset.messageId) && (canvas.tokens.controlled[0] ?? game.user.character);
-        },
-        callback: (li) => {
-          Editing._makeIC(li.dataset.messageId);
-        },
-        group: MODULE
-      },
-      {
-        name: "CHATEDIT.EDITS.OOC",
+        visible: (id) => Editing._isOOC(id) && (canvas.tokens.controlled[0] ?? game.user.character),
+        onClick: (id) => Editing._makeIC(id)
+      }),
+      Editing._menuEntry({
+        label: "CHATEDIT.EDITS.OOC",
         icon: '<i class="fa-solid fa-computer"></i>',
-        condition: (li) => {
-          return Editing._isIC(li.dataset.messageId);
-        },
-        callback: (li) => {
-          Editing._makeOOC(li.dataset.messageId);
-        },
-        group: MODULE
-      },
-      {
-        name: "CHATEDIT.EDITS.Edit",
+        visible: (id) => Editing._isIC(id),
+        onClick: (id) => Editing._makeOOC(id)
+      }),
+      Editing._menuEntry({
+        label: "CHATEDIT.EDITS.Edit",
         icon: '<i class="fa-solid fa-eraser"></i>',
-        condition: (li) => {
-          return Editing._canEdit(li.dataset.messageId);
-        },
-        callback: (li) => {
-          Editing.editMessage(li.dataset.messageId);
-        },
-        group: MODULE
-      }
-    )
+        visible: (id) => Editing._canEdit(id),
+        onClick: (id) => Editing.editMessage(id)
+      })
+    );
     return menuItems;
   }
 }

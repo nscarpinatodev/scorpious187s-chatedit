@@ -6,5 +6,5 @@ import { Typing } from "./typing.mjs";
 
 Hooks.once("init", ModuleSettings.init);
 Hooks.once("init", Editing.init);
-Hooks.once("init", ProcessChat.init);
 Hooks.once("init", Typing.init);
+Hooks.once("setup", ProcessChat.setup);

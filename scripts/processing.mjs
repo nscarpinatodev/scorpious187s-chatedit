@@ -1,25 +1,19 @@
 import { MODULE, CHATEDIT_CONST, SETTINGS, localize, hasShowdown } from "./const.mjs";
 import { Editing } from "./editing.mjs";
 
-let polyglotInitialized = false;
-
-let onPolyglotInitHook = Hooks.once("polyglot.init", () => {
-    polyglotInitialized = true;
-    ProcessChat.init();
-});
-
 export class ProcessChat {
-  static init() {
-    const polyglotActive = game.modules.get("polyglot")?.active ?? false;
 
-    if (polyglotActive && !polyglotInitialized) return;
-    else if (!polyglotActive) Hooks.off("polyglot.init", onPolyglotInitHook);
-
+  /**
+   * Register the chat message hooks. Runs on "setup" rather than "init" so that
+   * this module's settings exist, and so that Polyglot (which registers its own
+   * chat hooks during "init") always handles messages first, whichever of the
+   * two modules Foundry loads first.
+   */
+  static setup() {
     if (game.settings.get(MODULE, SETTINGS.MARKDOWN) && hasShowdown()) {
       Hooks.on("preCreateChatMessage", ProcessChat.processShowdown);
       ProcessChat._showdownOptions();
     }
-    // This is the problem. renderChatMessage got removed and replaced with renderChatMessageHTML
     Hooks.on("renderChatMessageHTML", ProcessChat._edited);
     Hooks.on("renderChatMessageHTML", ProcessChat._ooc);
   }
