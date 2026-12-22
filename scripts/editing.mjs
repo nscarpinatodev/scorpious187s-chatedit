@@ -63,7 +63,7 @@ export class Editing {
 
   /**
    * The ChatMessage field used for message style.
-   * (The v11 "type" / v12+ "style" split is gone now that we require v13+.)
+   * (The v11 "type" / v12+ "style" split is gone now that we require v14+.)
    */
   static styleType() {
     return "style";
@@ -318,55 +318,33 @@ export class Editing {
   }
 
   /**
-   * Build a context menu entry that works on every supported Foundry version.
-   * v14 renamed name/condition/callback to label/visible/onClick and removes the
-   * old names in v16; v13 only knows the old ones. Drop them with v13 support.
-   * @param {object} entry
-   * @param {string} entry.label       Localization key of the entry.
-   * @param {string} entry.icon        The icon, as HTML (v13 takes no class names).
-   * @param {function(string): boolean} entry.visible  Receives the message id.
-   * @param {function(string): void} entry.onClick     Receives the message id.
-   * @returns {object}
-   */
-  static _menuEntry({ label, icon, visible, onClick }) {
-    const isVisible = (li) => !!visible(li.dataset.messageId);
-    return {
-      label,
-      name: label,
-      icon,
-      visible: isVisible,
-      condition: isVisible,
-      onClick: (event, li) => onClick(li.dataset.messageId),
-      callback: (li) => onClick(li.dataset.messageId),
-      group: MODULE
-    };
-  }
-
-  /**
    * Populate the right click items for editing chat messages.
    * @param {HTMLElement} html HTML contents.
    * @param {Array} menuItems    The context menu items.
    */
   static _contextMenu(html, menuItems) {
     menuItems.push(
-      Editing._menuEntry({
+      {
         label: "CHATEDIT.EDITS.IC",
-        icon: '<i class="fa-solid fa-masks-theater"></i>',
-        visible: (id) => Editing._isOOC(id) && (canvas.tokens.controlled[0] ?? game.user.character),
-        onClick: (id) => Editing._makeIC(id)
-      }),
-      Editing._menuEntry({
+        icon: "fa-solid fa-masks-theater",
+        visible: (li) => Editing._isOOC(li.dataset.messageId) && !!(canvas.tokens.controlled[0] ?? game.user.character),
+        onClick: (event, li) => Editing._makeIC(li.dataset.messageId),
+        group: MODULE
+      },
+      {
         label: "CHATEDIT.EDITS.OOC",
-        icon: '<i class="fa-solid fa-computer"></i>',
-        visible: (id) => Editing._isIC(id),
-        onClick: (id) => Editing._makeOOC(id)
-      }),
-      Editing._menuEntry({
+        icon: "fa-solid fa-computer",
+        visible: (li) => Editing._isIC(li.dataset.messageId),
+        onClick: (event, li) => Editing._makeOOC(li.dataset.messageId),
+        group: MODULE
+      },
+      {
         label: "CHATEDIT.EDITS.Edit",
-        icon: '<i class="fa-solid fa-eraser"></i>',
-        visible: (id) => Editing._canEdit(id),
-        onClick: (id) => Editing.editMessage(id)
-      })
+        icon: "fa-solid fa-eraser",
+        visible: (li) => Editing._canEdit(li.dataset.messageId),
+        onClick: (event, li) => Editing.editMessage(li.dataset.messageId),
+        group: MODULE
+      }
     );
     return menuItems;
   }

@@ -58,19 +58,19 @@ export class Typing {
     // indicator behind on each move and stack up duplicates over a session.
     for (const el of document.querySelectorAll(".chatedit-typing-indicator")) el.remove();
 
-    const inputs = document.querySelectorAll("#chat-message, textarea[name='chat-message']");
-    for (const textarea of inputs) {
+    const inputs = document.querySelectorAll("#chat-message");
+    for (const input of inputs) {
       // Append to the bottom of the chat form so the indicator sits at the
       // bottom of the sidebar, below the input (mirroring CGMP).
-      const form = textarea.closest(".chat-form") ?? textarea.closest("form") ?? textarea.parentElement;
+      const form = input.closest(".chat-form") ?? input.closest("form") ?? input.parentElement;
       form?.appendChild(Typing._createIndicator());
 
-      // Attach input listeners once per textarea element.
-      if (!textarea.dataset.chateditTyping) {
-        textarea.dataset.chateditTyping = "1";
-        textarea.addEventListener("input", Typing._onInput);
-        textarea.addEventListener("blur", () => Typing._emit("stop"));
-        textarea.addEventListener("keydown", (event) => {
+      // Attach input listeners once per chat input element.
+      if (!input.dataset.chateditTyping) {
+        input.dataset.chateditTyping = "1";
+        input.addEventListener("input", Typing._onInput);
+        input.addEventListener("blur", () => Typing._emit("stop"));
+        input.addEventListener("keydown", (event) => {
           if (event.key === "Enter" && !event.shiftKey) Typing._emit("stop");
         });
       }
@@ -97,7 +97,7 @@ export class Typing {
    * @param {InputEvent} event
    */
   static _onInput(event) {
-    // The v13+ chat composer is a rich-text (ProseMirror) field whose value is
+    // The chat composer is a rich-text (ProseMirror) field whose value is
     // HTML (e.g. "<p>/w Bob</p>"), so extract plain text before the checks.
     const text = Typing._plainText(event.currentTarget.value);
 
@@ -113,7 +113,7 @@ export class Typing {
   }
 
   /**
-   * Extract trimmed plain text from the chat composer's value. The v13+ input
+   * Extract trimmed plain text from the chat composer's value. The input
    * is a ProseMirror field whose value is HTML, so tags must be stripped before
    * the empty / slash-command checks.
    * @param {string} value

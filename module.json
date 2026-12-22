@@ -1,7 +1,7 @@
 {
   "id": "scorpious187s-chatedit",
   "title": "Scorpious187's Chat Edit",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "esmodules": [
     "scripts/setup.mjs"
   ],
@@ -10,7 +10,7 @@
   ],
   "socket": true,
   "compatibility": {
-    "minimum": "13",
+    "minimum": "14",
     "verified": "14"
   },
   "languages": [

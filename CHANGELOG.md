@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+
+- Foundry 14 is now required. Worlds on Foundry 13 should stay on version 1.2.1.
+
 ## 1.2.1
 
 - Fixed the error `"scorpious187s-chatedit.markdown" is not a registered game setting`, shown while a world loaded with Polyglot active.

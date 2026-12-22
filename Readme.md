@@ -17,7 +17,7 @@ If <a href= "https://foundryvtt.com/packages/polyglot">Polyglot</a> is enabled, 
 GMs are told in Foundry when a new version of this module is released. The notice comes from Scorpious187's Module Library, and can be skipped for one version or turned off for this module in the settings.
 
 ## Foundry Compatibility
-Supports Foundry v13 and v14 (minimum v13, verified on v14). If you want a version that supports v11 or v12 of Foundry, please download from the original mod here: https://github.com/etiquettestartshere/chatedit. Note it will not have Polyglot support.
+Requires Foundry v14. The last version for Foundry v13 is 1.2.1, which can be installed with this manifest URL: https://github.com/nscarpinatodev/scorpious187s-chatedit/releases/download/v1.2.1/module.json. If you want a version that supports v11 or v12 of Foundry, please download from the original mod here: https://github.com/etiquettestartshere/chatedit. Note it will not have Polyglot support.
 
 ## System Requirements
 This module is, to the best of my abilities, designed to be system agnostic. The most obvious failure point would be allowing messages that are not supposed to be edited to be edited, or the (edited) message or icon displaying incorrectly depending on system's chat cards. The original mod was tested on dnd5e and swb and I've tested it on PF2e. If you find that it does not function as desired on another system, please make a github issue about it and compatibility will be investigated.
